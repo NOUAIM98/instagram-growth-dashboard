@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   type AccountGrowth,
   formatDelta,
+  formatNumber,
   formatPct,
+  growthBadges,
+  shortDate,
   sortAccounts,
   spanLabel,
+  trend,
 } from "./growth";
 
 // Fixtures mirror what public.account_growth returns for the seed (supabase/seed.sql),
@@ -115,4 +119,37 @@ describe("sortAccounts", () => {
   });
 
   it("empty list", () => expect(sortAccounts([])).toEqual([]));
+});
+
+describe("fr-FR numbers", () => {
+  const NNBSP = " "; // fr-FR group separator
+  it("formatNumber groups thousands", () => expect(formatNumber(12450)).toBe(`12${NNBSP}450`));
+  it("formatNumber null → —", () => expect(formatNumber(null)).toBe("—"));
+  it("formatDelta groups thousands and keeps the sign", () => {
+    expect(formatDelta(12450)).toBe(`+12${NNBSP}450`);
+    expect(formatDelta(-1200)).toBe(`−1${NNBSP}200`);
+  });
+});
+
+describe("trend", () => {
+  it("positive / negative / neutral", () => {
+    expect(trend(3)).toBe("positive");
+    expect(trend(-0.5)).toBe("negative");
+    expect(trend(0)).toBe("neutral");
+    expect(trend(null)).toBe("neutral");
+  });
+});
+
+describe("growthBadges", () => {
+  it("normal 7-day row → no badge", () => expect(growthBadges(growth)).toEqual([]));
+  it("J-8 reference → sur 8 j", () => expect(growthBadges(gapJ7)).toEqual(["sur 8 j"]));
+  it("stale → données anciennes with JJ/MM", () =>
+    expect(growthBadges(stale)).toEqual(["données anciennes (dernière stat : 26/11)"]));
+  it("single stat / young → historique insuffisant", () => {
+    expect(growthBadges(single)).toEqual(["historique insuffisant"]);
+    expect(growthBadges(young)).toEqual(["historique insuffisant"]);
+  });
+  it("no stats → aucune donnée only", () => expect(growthBadges(noStats)).toEqual(["aucune donnée"]));
+  it("ref = 0 has a reference → no insufficient-history badge", () => expect(growthBadges(zeroRef)).toEqual([]));
+  it("shortDate", () => expect(shortDate("2026-01-05")).toBe("05/01"));
 });

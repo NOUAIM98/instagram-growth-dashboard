@@ -23,10 +23,40 @@ function signed(abs: string, value: number): string {
   return abs;
 }
 
-/** +450 / −200 / 0 / — */
+const frInt = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+
+/** fr-FR grouping: 12 450 (narrow no-break space, U+202F) / — */
+export function formatNumber(n: number | null): string {
+  return n === null ? NA : frInt.format(n);
+}
+
+/** +450 / −200 / 0 / — ; large values grouped fr-FR: +12 450 */
 export function formatDelta(delta: number | null): string {
   if (delta === null) return NA;
-  return signed(String(Math.abs(delta)), delta);
+  return signed(frInt.format(Math.abs(delta)), delta);
+}
+
+/** "positive" | "negative" | "neutral" (zero or null) — drives the green/red/neutral colour. */
+export function trend(value: number | null): "positive" | "negative" | "neutral" {
+  if (value === null || value === 0) return "neutral";
+  return value > 0 ? "positive" : "negative";
+}
+
+/** "2026-11-26" → "26/11" (string-based, no timezone shift). */
+export function shortDate(isoDate: string): string {
+  const [, m, d] = isoDate.split("-");
+  return `${d}/${m}`;
+}
+
+/** Status badges for a row, in display order. */
+export function growthBadges(r: AccountGrowth): string[] {
+  if (r.latest_date === null) return ["aucune donnée"];
+  const badges: string[] = [];
+  const span = spanLabel(r.span_days);
+  if (span) badges.push(span);
+  if (r.ref_date === null) badges.push("historique insuffisant");
+  if (r.is_stale) badges.push(`données anciennes (dernière stat : ${shortDate(r.latest_date)})`);
+  return badges;
 }
 
 /** +3.75% / −5.00% / 0.00% / — */

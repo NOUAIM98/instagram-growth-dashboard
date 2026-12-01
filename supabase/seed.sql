@@ -1,6 +1,6 @@
 -- Local demo data. Runs on `npx supabase db reset` (as postgres, bypassing RLS).
 -- Dates are relative to current_date so every edge case stays valid whenever you reset.
--- Demo password for both users: DemoPass123!   (local only, never reuse)
+-- Demo password for all users: DemoPass123!   (local only, never reuse)
 
 -- Users ----------------------------------------------------------------------
 -- Inserted directly into auth.users + auth.identities: no service-role key is needed,
@@ -17,7 +17,8 @@ select
   '', '', '', ''
 from (values
   ('aaaaaaaa-0000-0000-0000-000000000001'::uuid, 'usera@demo.test'),
-  ('bbbbbbbb-0000-0000-0000-000000000001'::uuid, 'userb@demo.test')
+  ('bbbbbbbb-0000-0000-0000-000000000001'::uuid, 'userb@demo.test'),
+  ('cccccccc-0000-0000-0000-000000000001'::uuid, 'userc@demo.test')  -- no accounts: empty state
 ) as u(id, email);
 
 insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
@@ -25,7 +26,7 @@ select gen_random_uuid(), u.id, u.id::text, 'email',
        jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true),
        now(), now(), now()
 from auth.users u
-where u.email in ('usera@demo.test', 'userb@demo.test');
+where u.email in ('usera@demo.test', 'userb@demo.test', 'userc@demo.test');
 
 -- Accounts -------------------------------------------------------------------
 insert into public.accounts (id, user_id, username) values

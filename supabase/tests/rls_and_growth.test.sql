@@ -2,7 +2,7 @@
 -- Run: npx supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(23);
 
 -- ===================== User A =====================
 set local role authenticated;
@@ -63,6 +63,11 @@ select is((select count(*)::int from public.account_growth), 2, 'B sees 2 rows i
 select is(
   (select count(*)::int from public.account_growth where account_id::text like 'a%'),
   0, 'account_growth exposes none of A''s accounts to B');
+
+-- ===================== User C (no accounts) =====================
+set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}';
+
+select is((select count(*)::int from public.account_growth), 0, 'C (no accounts) sees 0 rows');
 
 -- ===================== anon =====================
 reset role;
