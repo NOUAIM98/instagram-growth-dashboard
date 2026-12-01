@@ -119,7 +119,7 @@ Points vérifiés ou corrigés en cours de route :
 - **Redirection ouverte** dans `/auth/confirm` (paramètre `next` du starter) : limitée aux chemins internes.
 - Chaque phase a été vérifiée par commande : `db reset`, `supabase test db`, Vitest, `tsc`, lint, build, connexions réelles A/B/C dans le navigateur, et un clone neuf suivi pas à pas avec ce README.
 
-J'ai utilisé Codex pour générer le code par phases, avec des critères de validation à chaque étape. J'ai vérifié moi-même l'isolation dans le navigateur avec deux comptes, et contrôlé à la main les calculs du tableau de croissance.
+J'ai utilisé Claude Code pour générer le code par phases, avec des critères de validation à chaque étape. J'ai vérifié moi-même l'isolation dans le navigateur avec deux comptes, et contrôlé à la main les calculs du tableau de croissance.
 
 ## Avec une journée de plus
 
