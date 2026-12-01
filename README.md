@@ -4,7 +4,7 @@
 
 Un tableau de bord qui affiche, pour chaque compte Instagram d'un utilisateur, le nombre de followers actuel et la variation sur 7 jours (en nombre et en %). Les données viennent d'une table de statistiques quotidiennes. Chaque utilisateur ne voit que ses propres comptes, ce qui est garanti par la Row Level Security de Postgres et non par le code de l'application. Stack : Next.js (App Router), TypeScript, Tailwind, Supabase (Auth + Postgres) en local.
 
-`[Capture d'écran du tableau de bord à ajouter]`
+![Dashboard](docs/dashboard.png)
 
 ## Prérequis
 
@@ -115,10 +115,11 @@ Points vérifiés ou corrigés en cours de route :
 - **`revoke … from authenticated`** avant `grant select` : sans lui, les privilèges par défaut de Supabase auraient laissé `authenticated` écrire dans les tables et la vue.
 - **Configuration ESLint du starter cassée** : `npm run lint` analysait `.next/` (des milliers d'erreurs) et `tailwind.config.ts` utilisait `require`. Ajout d'`ignores` et passage à un `import`.
 - **`cacheComponents`** (activé par le starter) : la session doit être lue à l'intérieur d'un `<Suspense>`, et `export const dynamic` est refusé. Les redirections `/` → `/login` ou `/dashboard` sont donc faites dans le proxy (vraies réponses 307), et la page dashboard revérifie la session.
+- AGENTS.md est généré automatiquement par Next.js 16 au lancement de `next dev` ; je l'ai conservé.
 - **Redirection ouverte** dans `/auth/confirm` (paramètre `next` du starter) : limitée aux chemins internes.
 - Chaque phase a été vérifiée par commande : `db reset`, `supabase test db`, Vitest, `tsc`, lint, build, connexions réelles A/B/C dans le navigateur, et un clone neuf suivi pas à pas avec ce README.
 
-[À compléter par Mohamed]
+J'ai utilisé Codex pour générer le code par phases, avec des critères de validation à chaque étape. J'ai vérifié moi-même l'isolation dans le navigateur avec deux comptes, et contrôlé à la main les calculs du tableau de croissance.
 
 ## Avec une journée de plus
 
