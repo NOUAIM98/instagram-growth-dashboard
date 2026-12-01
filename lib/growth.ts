@@ -59,10 +59,12 @@ export function growthBadges(r: AccountGrowth): string[] {
   return badges;
 }
 
-/** +3.75% / −5.00% / 0.00% / — */
+const frPct = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** French format: +6,54 % / −4,99 % / 0,00 % / — (narrow no-break space before %). */
 export function formatPct(pct: number | null): string {
   if (pct === null) return NA;
-  return `${signed(Math.abs(pct).toFixed(2), pct)}%`;
+  return `${signed(frPct.format(Math.abs(pct)), pct)} %`;
 }
 
 /** "sur N j" when the reference is older than 7 days, otherwise null. */

@@ -15,8 +15,8 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 const TREND_CLASS = {
-  positive: "text-green-600 dark:text-green-500",
-  negative: "text-red-600 dark:text-red-500",
+  positive: "text-green-700",
+  negative: "text-red-600",
   neutral: "text-muted-foreground",
 } as const;
 

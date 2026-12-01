@@ -55,10 +55,11 @@ describe("formatDelta", () => {
 });
 
 describe("formatPct", () => {
-  it("positive", () => expect(formatPct(3.75)).toBe("+3.75%"));
-  it("negative", () => expect(formatPct(-5)).toBe("−5.00%"));
-  it("zero", () => expect(formatPct(flat.pct)).toBe("0.00%"));
+  it("positive", () => expect(formatPct(6.54)).toBe("+6,54 %"));
+  it("negative", () => expect(formatPct(-4.99)).toBe("−4,99 %"));
+  it("zero", () => expect(formatPct(flat.pct)).toBe("0,00 %"));
   it("null → —", () => expect(formatPct(null)).toBe("—"));
+  it("rounds to 2 decimals with a comma", () => expect(formatPct(3.756)).toBe("+3,76 %"));
   it("reference = 0 → — (pct undefined, not 0 or ∞)", () => expect(formatPct(zeroRef.pct)).toBe("—"));
   it("no stats / single / young → —", () => {
     for (const r of [noStats, single, young]) expect(formatPct(r.pct)).toBe("—");
@@ -75,7 +76,7 @@ describe("spanLabel", () => {
 describe("stale flag (computed by SQL, carried through)", () => {
   it("stale account keeps its growth but is flagged", () => {
     expect(stale.is_stale).toBe(true);
-    expect(formatPct(stale.pct)).toBe("+10.00%");
+    expect(formatPct(stale.pct)).toBe("+10,00 %");
   });
   it("no stats → is_stale is null, not false", () => expect(noStats.is_stale).toBeNull());
 });
