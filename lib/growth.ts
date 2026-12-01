@@ -48,14 +48,25 @@ export function shortDate(isoDate: string): string {
   return `${d}/${m}`;
 }
 
-/** Status badges for a row, in display order. */
-export function growthBadges(r: AccountGrowth): string[] {
-  if (r.latest_date === null) return ["aucune donnée"];
-  const badges: string[] = [];
+export type Badge = { label: string; title: string };
+
+/** Status badges for a row, in display order; title is the native tooltip. */
+export function growthBadges(r: AccountGrowth): Badge[] {
+  if (r.latest_date === null) {
+    return [{ label: "aucune donnée", title: "Aucune statistique pour ce compte." }];
+  }
+  const badges: Badge[] = [];
   const span = spanLabel(r.span_days);
-  if (span) badges.push(span);
-  if (r.ref_date === null) badges.push("historique insuffisant");
-  if (r.is_stale) badges.push(`données anciennes (dernière stat : ${shortDate(r.latest_date)})`);
+  if (span) badges.push({ label: span, title: `La stat J-7 manque ; comparaison avec J-${r.span_days}.` });
+  if (r.ref_date === null) {
+    badges.push({ label: "historique insuffisant", title: "Moins de 7 jours d'historique." });
+  }
+  if (r.is_stale) {
+    badges.push({
+      label: `données anciennes (dernière stat : ${shortDate(r.latest_date)})`,
+      title: "La dernière stat date de plus de 2 jours.",
+    });
+  }
   return badges;
 }
 

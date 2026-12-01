@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
+import { loginErrorMessage } from "@/lib/auth-errors";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -39,7 +40,7 @@ export function LoginForm({
       // payload rendered for a previous session can ever be shown to this user.
       window.location.assign("/dashboard");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "Une erreur est survenue");
+      setError(loginErrorMessage(error));
     } finally {
       setIsLoading(false);
     }

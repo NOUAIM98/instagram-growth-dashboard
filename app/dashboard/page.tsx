@@ -88,7 +88,7 @@ function GrowthTable({ rows }: { rows: AccountGrowth[] }) {
             <th scope="col" className="px-4 py-3 text-right font-medium">Variation 7 j</th>
             <th scope="col" className="px-4 py-3 text-right font-medium">Variation %</th>
             <th scope="col" className="px-4 py-3 font-medium">
-              <span className="sr-only">Remarques</span>
+              Statut
             </th>
           </tr>
         </thead>
@@ -106,8 +106,13 @@ function GrowthTable({ rows }: { rows: AccountGrowth[] }) {
               <td className="px-4 py-3">
                 <div className="flex flex-wrap gap-1.5">
                   {growthBadges(r).map((b) => (
-                    <Badge key={b} variant="outline" className="whitespace-nowrap font-normal">
-                      {b}
+                    <Badge
+                      key={b.label}
+                      variant="outline"
+                      title={b.title}
+                      className="cursor-help whitespace-nowrap font-normal tabular-nums"
+                    >
+                      {b.label}
                     </Badge>
                   ))}
                 </div>

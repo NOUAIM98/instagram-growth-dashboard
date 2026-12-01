@@ -143,14 +143,14 @@ describe("trend", () => {
 
 describe("growthBadges", () => {
   it("normal 7-day row → no badge", () => expect(growthBadges(growth)).toEqual([]));
-  it("J-8 reference → sur 8 j", () => expect(growthBadges(gapJ7)).toEqual(["sur 8 j"]));
+  it("J-8 reference → sur 8 j", () => expect(growthBadges(gapJ7)).toEqual([{ label: "sur 8 j", title: "La stat J-7 manque ; comparaison avec J-8." }]));
   it("stale → données anciennes with JJ/MM", () =>
-    expect(growthBadges(stale)).toEqual(["données anciennes (dernière stat : 26/11)"]));
+    expect(growthBadges(stale)).toEqual([{ label: "données anciennes (dernière stat : 26/11)", title: "La dernière stat date de plus de 2 jours." }]));
   it("single stat / young → historique insuffisant", () => {
-    expect(growthBadges(single)).toEqual(["historique insuffisant"]);
-    expect(growthBadges(young)).toEqual(["historique insuffisant"]);
+    expect(growthBadges(single)).toEqual([{ label: "historique insuffisant", title: "Moins de 7 jours d'historique." }]);
+    expect(growthBadges(young).map((b) => b.label)).toEqual(["historique insuffisant"]);
   });
-  it("no stats → aucune donnée only", () => expect(growthBadges(noStats)).toEqual(["aucune donnée"]));
+  it("no stats → aucune donnée only", () => expect(growthBadges(noStats)).toEqual([{ label: "aucune donnée", title: "Aucune statistique pour ce compte." }]));
   it("ref = 0 has a reference → no insufficient-history badge", () => expect(growthBadges(zeroRef)).toEqual([]));
   it("shortDate", () => expect(shortDate("2026-01-05")).toBe("05/01"));
 });
